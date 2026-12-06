@@ -1,0 +1,1651 @@
+{
+ "meta": {
+  "title": "Voice Evaluation",
+  "titleEn": "VOICE EVALUATION",
+  "titleJa": "音声評価科学入門",
+  "subtitleEn": "The Science of Listening, Speech Perception and AI Voice Assessment",
+  "copy": "Hear the difference. Measure it. Put it into words.",
+  "author": "Tsuyoshi Yamashita",
+  "authorEn": "山下剛史",
+  "publisher": "HYOGEN LAB 408",
+  "publisherEn": "表現科学研究所",
+  "edition": "Preview edition 0.1 · December 2026 · Web",
+  "status": "PREVIEW EDITION 0.1",
+  "motto": "Making the invisible visible."
+ },
+ "lang": "en",
+ "chapters": [
+  {
+   "n": 1,
+   "ja": "What Is Speech Evaluation Science?",
+   "en": "音声評価科学とは何か",
+   "part": "I",
+   "included": true
+  },
+  {
+   "n": 2,
+   "ja": "Physics of Sound",
+   "en": "音の物理学",
+   "part": "I",
+   "included": true
+  },
+  {
+   "n": 3,
+   "ja": "Human Hearing",
+   "en": "人間の聴覚",
+   "part": "I",
+   "included": true
+  },
+  {
+   "n": 4,
+   "ja": "Speech Production",
+   "en": "音声生成の科学",
+   "part": "I",
+   "included": true
+  },
+  {
+   "n": 5,
+   "ja": "Pitch and Intonation",
+   "en": "音高とイントネーション",
+   "part": "II",
+   "included": true
+  },
+  {
+   "n": 6,
+   "ja": "Prosody and Timing",
+   "en": "プロソディと時間構造",
+   "part": "II",
+   "included": true
+  },
+  {
+   "n": 7,
+   "ja": "Vocal Emotion",
+   "en": "感情表現の科学",
+   "part": "II",
+   "included": true
+  },
+  {
+   "n": 8,
+   "ja": "Speaker Intention",
+   "en": "話者の意図とコミュニケーション",
+   "part": "II",
+   "included": true
+  },
+  {
+   "n": 9,
+   "ja": "Spontaneous vs. Read Speech",
+   "en": "自然発話と台本読み",
+   "part": "II",
+   "included": true
+  },
+  {
+   "n": 10,
+   "ja": "Speech Adherence",
+   "en": "発話指示への適合性",
+   "part": "II",
+   "included": true
+  },
+  {
+   "n": 11,
+   "ja": "Recording and Playback",
+   "en": "音声収録と再生環境",
+   "part": "III",
+   "included": false
+  },
+  {
+   "n": 12,
+   "ja": "Digital Audio",
+   "en": "デジタル音声",
+   "part": "III",
+   "included": true
+  },
+  {
+   "n": 13,
+   "ja": "Degradations and Artifacts",
+   "en": "音声の劣化とアーティファクト",
+   "part": "III",
+   "included": true
+  },
+  {
+   "n": 14,
+   "ja": "Analysis and Quality Metrics",
+   "en": "音声分析と品質指標",
+   "part": "III",
+   "included": true
+  },
+  {
+   "n": 15,
+   "ja": "Foundations of AI Speech",
+   "en": "AI音声技術の基礎",
+   "part": "IV",
+   "included": false
+  },
+  {
+   "n": 16,
+   "ja": "Listening Test Methods",
+   "en": "音声評価方法",
+   "part": "IV",
+   "included": true
+  },
+  {
+   "n": 17,
+   "ja": "Data Annotation",
+   "en": "データアノテーション",
+   "part": "IV",
+   "included": true
+  },
+  {
+   "n": 18,
+   "ja": "Designing Guidelines",
+   "en": "評価ガイドラインの設計",
+   "part": "IV",
+   "included": true
+  },
+  {
+   "n": 19,
+   "ja": "Reliability and QA",
+   "en": "評価の信頼性と品質保証",
+   "part": "IV",
+   "included": true
+  },
+  {
+   "n": 20,
+   "ja": "Integrated Practice",
+   "en": "Voice Expert 総合演習",
+   "part": "V",
+   "included": false
+  }
+ ],
+ "parts": [
+  {
+   "id": "I",
+   "num": "Part I",
+   "ja": "Foundations",
+   "en": "音声評価の基礎"
+  },
+  {
+   "id": "II",
+   "num": "Part II",
+   "ja": "Evaluating Expression",
+   "en": "音声表現の評価"
+  },
+  {
+   "id": "III",
+   "num": "Part III",
+   "ja": "Evaluating Audio Quality",
+   "en": "音響品質の評価"
+  },
+  {
+   "id": "IV",
+   "num": "Part IV",
+   "ja": "AI Speech Evaluation and QA",
+   "en": "AI音声評価と品質管理"
+  },
+  {
+   "id": "V",
+   "num": "Part V",
+   "ja": "Practice",
+   "en": "実践"
+  }
+ ],
+ "pages": [
+  {
+   "id": "part-i",
+   "kind": "part",
+   "part": "I",
+   "num": "Part I",
+   "title": "Foundations",
+   "en": "音声評価の基礎",
+   "chapters": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "goals": [
+    "Keep measurement, perception and judgment apart",
+    "Explain frequency, amplitude, decibels and harmonics in your own words",
+    "Explain how a voice arises from a source and a filter"
+   ]
+  },
+  {
+   "id": "ch01-model",
+   "kind": "practice",
+   "ch": 1,
+   "title": "Five layers of speech evaluation",
+   "en": "音声評価を5つの層に分ける",
+   "fig": "layers",
+   "figNote": "Schematic · a teaching model devised for this book",
+   "body": [
+    "When an evaluation gets confusing, first ask which layer you are talking about. Writing up a lower-layer problem (noise) as an upper-layer judgment (“the emotion doesn’t come across”) blurs what needs to be fixed.",
+    "These five layers are a structure created for learning. They are not an international standard or a validated scientific theory."
+   ]
+  },
+  {
+   "id": "ch01-a",
+   "kind": "lesson",
+   "ch": 1,
+   "title": "Listening is not yet evaluating",
+   "en": "聴くことと、評価することは違う",
+   "lead": "Anyone can hear a sound and react to it. Evaluation means recording that reaction against agreed criteria, in a form other people can check.",
+   "body": [
+    "An evaluation has four parts: <b>what</b> is evaluated (the object), <b>against what</b> (the criteria), <b>on which scale</b>, and <b>why</b> (the evidence). Remove any one and different raters will reach different results from the same audio.",
+    "There are two broad kinds of evaluation. In <b>subjective assessment</b> people listen and judge; in <b>objective measurement</b> instruments produce numbers. Loudness can be measured, but whether speech is easy to follow is ultimately judged by people. The two complement each other.",
+    "In AI speech development, human ratings become the signal that a model learns from. If ratings drift, the model learns the drift."
+   ],
+   "key": [
+    "Evaluation = a reproducible judgment against criteria",
+    "Subjective and objective methods do different jobs",
+    "A score without evidence cannot be reused"
+   ],
+   "terms": [
+    [
+     "subjective assessment",
+     "主観評価"
+    ],
+    [
+     "objective measurement",
+     "客観測定"
+    ],
+    [
+     "criteria",
+     "評価基準"
+    ]
+   ]
+  },
+  {
+   "id": "ch01-b",
+   "kind": "practice",
+   "ch": 1,
+   "title": "Practice: measurement, percept or judgment?",
+   "en": "区別する練習",
+   "table": {
+    "head": [
+     "Statement",
+     "Type"
+    ],
+    "rows": [
+     [
+      "Mean fundamental frequency was 182 Hz",
+      "Measurement"
+     ],
+     [
+      "The voice sounded high",
+      "Percept"
+     ],
+     [
+      "The voice is too high for this scene",
+      "Judgment"
+     ],
+     [
+      "The speaker was angry",
+      "Inference (cannot be verified)"
+     ],
+     [
+      "It sounded angry",
+      "Percept"
+     ],
+     [
+      "A sudden amplitude jump at 0.62 s",
+      "Measurement (observation)"
+     ]
+    ]
+   },
+   "task": "Cover the right-hand column, classify the six statements yourself, then check. The difference between “was angry” and “sounded angry” is the single most important distinction when writing evaluation comments.",
+   "note": "Values such as 182 Hz are illustrative examples."
+  },
+  {
+   "id": "ch02-a",
+   "kind": "lesson",
+   "ch": 2,
+   "title": "Frequency, amplitude and decibels",
+   "en": "周波数・振幅・デシベル",
+   "lead": "Sound is a rapid variation in air pressure. How fast it varies is its frequency; how much it varies is its amplitude.",
+   "body": [
+    "<b>Frequency</b> is the number of vibrations per second, measured in hertz (Hz). The time one vibration takes is the <b>period</b>, the reciprocal of frequency (0.01 s at 100 Hz). <b>Wavelength</b> is the distance sound travels in one period; with sound at about 343 m/s in air, 343 Hz has a wavelength of about 1 m.",
+    "<b>Amplitude</b> is the size of the pressure change. Because the range people deal with is enormous, ratios are expressed on a logarithmic scale, the <b>decibel (dB)</b>. Doubling the amplitude adds about 6 dB; ten times adds 20 dB.",
+    "A decibel value always needs a reference. In air it is usually dB SPL (re 20 µPa); in digital audio it is dBFS (re full scale). Decibel values without a stated reference cannot be compared."
+   ],
+   "key": [
+    "Frequency (Hz) = rate, amplitude = size",
+    "Double the amplitude ≈ +6 dB",
+    "Every dB value has a reference (SPL, FS…)"
+   ],
+   "terms": [
+    [
+     "frequency",
+     "周波数"
+    ],
+    [
+     "amplitude",
+     "振幅"
+    ],
+    [
+     "sound pressure level",
+     "音圧レベル"
+    ]
+   ]
+  },
+  {
+   "id": "ch02-b",
+   "kind": "practice",
+   "ch": 2,
+   "title": "See the waveform, hear the tone",
+   "en": "波形を見て、聴く",
+   "fig": "wave",
+   "figNote": "Schematic",
+   "plays": [
+    "tone-220",
+    "tone-440",
+    "tone-440-m6"
+   ],
+   "task": "220 Hz and 440 Hz differ by a factor of two (one octave). “440 Hz (−6 dB)” has the same frequency as 440 Hz but about half the amplitude. Check whether pitch and loudness are heard as two separate properties.",
+   "note": "All sounds are synthetic signals computed by this page on the spot."
+  },
+  {
+   "id": "ch02-c",
+   "kind": "lesson",
+   "ch": 2,
+   "title": "Harmonics, spectra and loudness",
+   "en": "倍音とスペクトル、そして「大きさ」",
+   "lead": "Voices and instruments are not single frequencies. They combine a fundamental with components at whole-number multiples of it: the harmonics.",
+   "body": [
+    "Splitting a sound into its frequency components gives its <b>spectrum</b>. A waveform shows change over time; a spectrum shows what the sound is made of. A <b>spectrogram</b> shows how that make-up changes over time, as shades of colour.",
+    "Physical sound pressure and perceived <b>loudness</b> are not the same. The ear is most sensitive around 3–4 kHz; at the same pressure, very low or very high sounds seem quieter (equal-loudness contours, ISO 226).",
+    "So before comparing two recordings, match their measured levels and stay alert to differences in perceived loudness: the louder one tends to sound “better”."
+   ],
+   "key": [
+    "Harmonics: whole-number multiples of the fundamental",
+    "Spectrum = make-up; spectrogram = make-up over time",
+    "Sound pressure ≠ loudness"
+   ],
+   "terms": [
+    [
+     "harmonics",
+     "倍音"
+    ],
+    [
+     "spectrum",
+     "スペクトル"
+    ],
+    [
+     "loudness",
+     "ラウドネス"
+    ]
+   ]
+  },
+  {
+   "id": "ch02-d",
+   "kind": "practice",
+   "ch": 2,
+   "title": "Spectrum of a synthetic vowel",
+   "en": "合成母音のスペクトル",
+   "canvas": "spec-vowel-a",
+   "figNote": "Computed from a synthetic signal (simulation)",
+   "caption": "Average power spectrum of a synthetic /a/ at F0 120 Hz. The narrow peaks are harmonics (120 Hz apart); the broad humps around them are formants.",
+   "plays": [
+    "vowel-a",
+    "vowel-a-200"
+   ],
+   "task": "Raising F0 from 120 Hz to 200 Hz spreads the harmonics further apart, but the formants (resonances) stay where they are. Compare the two and check that the vowel still sounds like /a/ even though the pitch has changed."
+  },
+  {
+   "id": "ch03-a",
+   "kind": "lesson",
+   "ch": 3,
+   "title": "How the ear works, and where it stops",
+   "en": "耳のしくみと、聞こえの限界",
+   "lead": "Sound enters the outer ear, is amplified in the middle ear and is separated by frequency in the cochlea of the inner ear, where it becomes nerve signals.",
+   "body": [
+    "Each place along the cochlea responds best to certain frequencies: the ear’s <b>frequency selectivity</b>. A loud sound can make a nearby quiet one inaudible. This is <b>masking</b>, one reason speech gets buried in noise.",
+    "The smallest detectable difference is the <b>difference limen</b>. For pure tones, about 0.2–0.5% has been reported in the mid range (Wier et al., 1977), but it varies with the sound and with training.",
+    "Hearing declines with age, high frequencies first, and varies between people (ISO 7029). Long loud exposure causes temporary <b>auditory fatigue</b>. Ratings depend on the state of the rater’s ears."
+   ],
+   "key": [
+    "Frequency selectivity and masking",
+    "Difference limens depend on conditions",
+    "Design evaluations around age, individual differences and fatigue"
+   ],
+   "terms": [
+    [
+     "masking",
+     "マスキング"
+    ],
+    [
+     "difference limen (JND)",
+     "弁別閾"
+    ],
+    [
+     "auditory fatigue",
+     "聴覚疲労"
+    ]
+   ]
+  },
+  {
+   "id": "ch03-b",
+   "kind": "practice",
+   "ch": 3,
+   "title": "The auditory pathway and listener safety",
+   "en": "耳の経路と、評価者の安全",
+   "fig": "ear",
+   "figNote": "Schematic (not to scale or true shape)",
+   "checklist": [
+    "Start quiet and raise the volume only as far as needed",
+    "Take a break every 45–60 minutes (a guide; stop earlier if tired)",
+    "Never change playback volume within a session",
+    "If you notice ringing or dull hearing, stop and note it in the log",
+    "Compare with the same equipment, room and time of day"
+   ],
+   "task": "Write down your listening setup: headphone model, playback device, room and volume setting. Attach this to every evaluation record.",
+   "note": "The break interval is a guideline proposed by this book."
+  },
+  {
+   "id": "ch04-a",
+   "kind": "lesson",
+   "ch": 4,
+   "title": "A voice is a source and a filter",
+   "en": "声は「音源」と「フィルタ」でできている",
+   "lead": "Voice is produced by breath from the lungs (respiration) setting the vocal folds vibrating (phonation), resonating in the throat and mouth (resonance) and being shaped by the tongue and lips (articulation).",
+   "body": [
+    "This can be organised by <b>source–filter theory</b> (Fant, 1960). The vibrating vocal folds create a harmonic-rich “source”, and the space from larynx to lips (the vocal tract) acts as a “filter” that strengthens certain frequencies.",
+    "The number of times the vocal folds open and close per second is the <b>fundamental frequency (F0)</b>. Frequency bands strengthened by the vocal tract are <b>formants</b>, counted upward as F1, F2… Vowels differ mainly in the combination of F1 and F2.",
+    "Sounds with vocal-fold vibration are <b>voiced</b>; sounds without it (such as /s/ and /t/) are <b>voiceless</b>. Their source is turbulent airflow through a narrow gap, or the burst when a closure is released."
+   ],
+   "key": [
+    "Source (vocal folds) × filter (vocal tract)",
+    "F0 = vocal-fold rate; formants = tract resonances",
+    "Voiced and voiceless sounds have different sources"
+   ],
+   "terms": [
+    [
+     "fundamental frequency (F0)",
+     "基本周波数"
+    ],
+    [
+     "formant",
+     "フォルマント"
+    ],
+    [
+     "vocal tract",
+     "声道"
+    ]
+   ]
+  },
+  {
+   "id": "ch04-b",
+   "kind": "practice",
+   "ch": 4,
+   "title": "Same source, different filters",
+   "en": "同じ音源、違うフィルタ",
+   "fig": "sourcefilter",
+   "figNote": "Schematic",
+   "plays": [
+    "vowel-a",
+    "vowel-i",
+    "vowel-u",
+    "vowel-e",
+    "vowel-o"
+   ],
+   "task": "The five synthetic vowels share exactly the same source (F0 120 Hz) and differ only in their filter (formant positions). Explain, using the words “source” and “filter”, what changed to make each sound like a different vowel.",
+   "note": "Formant values are teaching approximations based on typical adult ranges, not measurements of a particular speaker. Synthetic sounds are no substitute for human voices."
+  },
+  {
+   "id": "part-ii",
+   "kind": "part",
+   "part": "II",
+   "num": "Part II",
+   "title": "Evaluating Expression",
+   "en": "音声表現の評価",
+   "chapters": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+   ],
+   "goals": [
+    "Describe measured F0 and perceived pitch separately",
+    "Separate observable cues from inference when writing about emotion and intent",
+    "Evaluate read vs. spontaneous features and adherence to instructions"
+   ]
+  },
+  {
+   "id": "ch05-acc",
+   "kind": "practice",
+   "ch": 5,
+   "title": "Japanese pitch accent",
+   "en": "日本語の高低アクセント",
+   "fig": "accent",
+   "figNote": "Schematic (typical Tokyo Japanese patterns)",
+   "plays": [
+    "accent-hl",
+    "accent-lh"
+   ],
+   "body": [
+    "In Tokyo Japanese, words can be distinguished by where the pitch falls. <i>Hashi</i> is the classic example: 箸 “chopsticks” is high–low; 橋 “bridge” is low–high with a following particle low; 端 “edge” is low–high with the particle staying high.",
+    "Patterns differ between dialects. When you write “the accent is wrong”, state which dialect you used as the reference."
+   ],
+   "note": "The audio is a schematic made of vowels, not real words."
+  },
+  {
+   "id": "ch05-a",
+   "kind": "lesson",
+   "ch": 5,
+   "title": "F0 is not the same as perceived pitch",
+   "en": "F0 と、聞こえる高さは同じではない",
+   "lead": "F0 is a measurable physical quantity. The pitch we hear is a percept that the brain builds from it. The two are closely linked, but they are not the same thing.",
+   "body": [
+    "Telephone speech with its lowest harmonics removed still sounds the right pitch, because the brain infers the fundamental from the spacing of the harmonics. Conversely, the same F0 can sound higher or lower depending on brightness or loudness.",
+    "<b>Intonation</b> is the pitch movement across a whole utterance. In Japanese, a final rise tends to sound like a question and a fall like a statement, but a rise does not always mean a question (it may seek agreement or signal more to come).",
+    "<b>Pitch range</b> matters too. A narrow range tends to sound monotonous, a wide one expressive, but the right range is set by the context and the instructions."
+   ],
+   "key": [
+    "Write F0 (measured) and pitch (heard) separately",
+    "A final rise is not always a question",
+    "The right range depends on context"
+   ],
+   "terms": [
+    [
+     "intonation",
+     "イントネーション"
+    ],
+    [
+     "pitch accent",
+     "ピッチアクセント"
+    ],
+    [
+     "pitch range",
+     "ピッチレンジ"
+    ]
+   ]
+  },
+  {
+   "id": "ch05-b",
+   "kind": "practice",
+   "ch": 5,
+   "title": "Rising and falling contours",
+   "en": "上がる音、下がる音",
+   "plays": [
+    "contour-rise",
+    "contour-fall"
+   ],
+   "lab": "pitch",
+   "task": "Listen to the two schematics and draw their F0 movement as arrows (↗ ↘). Then decide which sounds more like a question or a statement, and whether that impression comes from the sound itself or from your language experience.",
+   "body": [
+    "In the PITCH LAB you can practise hearing very small pitch differences with pure tones and synthetic vowels."
+   ],
+   "note": "These are synthetic signals. Real intonation will use recordings P-01 to P-04 (not yet recorded)."
+  },
+  {
+   "id": "ch06-a",
+   "kind": "lesson",
+   "ch": 6,
+   "title": "Rhythm, morae and pauses",
+   "en": "リズム・モーラ・間",
+   "lead": "Prosody is the “shape” of speech that rides on top of the sounds: pitch, duration, intensity and pauses.",
+   "body": [
+    "The timing unit of Japanese is the <b>mora</b>: <i>gakkō</i> has four, ga-k-ko-u. Morae are not actually equal in length, but speakers and listeners tend to feel rhythm in mora units.",
+    "<b>Speaking rate</b> can be expressed as morae per second. Changes of rate within an utterance (slowing before a key word, for example) shape the impression more than the rate itself.",
+    "<b>Pauses</b> mark units of meaning and give listeners time to process. Hesitation silences and deliberate pauses can often be told apart by position and length, though not always from the audio alone. In conversation pauses also signal <b>turn-taking</b> (Sacks et al., 1974)."
+   ],
+   "key": [
+    "Japanese timing is counted in morae",
+    "Changes of rate carry meaning",
+    "Record the position and length of pauses"
+   ],
+   "terms": [
+    [
+     "prosody",
+     "プロソディ"
+    ],
+    [
+     "mora",
+     "モーラ"
+    ],
+    [
+     "turn-taking",
+     "話者交替"
+    ]
+   ]
+  },
+  {
+   "id": "ch06-b",
+   "kind": "practice",
+   "ch": 6,
+   "title": "Hearing rate and pause placement",
+   "en": "速さと間を聴き分ける",
+   "plays": [
+    "rate-slow",
+    "rate-fast",
+    "pause-even",
+    "pause-group"
+   ],
+   "lab": "prosody",
+   "task": "“Even pauses” and “4 + 4 grouping” use exactly the same eight vowels; only the silences change. Note how the grouping you hear changes. Practise writing observably: not “bad pausing” but “a silence of about 0.3 s between the 4th and 5th morae”.",
+   "note": "These are synthetic signals."
+  },
+  {
+   "id": "ch07-a",
+   "kind": "lesson",
+   "ch": 7,
+   "title": "Vocal emotion is read from many cues",
+   "en": "声の感情は、複数の手がかりの組み合わせ",
+   "lead": "When we hear emotion in a voice, we do not rely on one feature. We combine pitch, pitch range, rate, loudness and voice quality (Scherer, 2003).",
+   "body": [
+    "Emotions are sometimes organised on two axes, <b>valence</b> (pleasant–unpleasant) and <b>arousal</b> (Russell, 1980). Acoustic features relate most clearly to arousal: high-arousal states such as anger or joy tend to show higher F0, wider range, more intensity and faster rate (Juslin & Laukka, 2003).",
+    "Valence is much harder to tell from acoustics alone, and recognition is shaped by culture, individual differences and context.",
+    "Crucially, <b>emotional expression</b> (how emotion shows in the voice) is not the same as what the speaker <b>actually felt</b>. A rater can write “sounds like…”, no more."
+   ],
+   "key": [
+    "Emotion is perceived from combinations of features",
+    "Arousal shows in the voice; valence is harder",
+    "Do not confuse expression with inner state"
+   ],
+   "terms": [
+    [
+     "valence",
+     "感情価"
+    ],
+    [
+     "arousal",
+     "覚醒度"
+    ],
+    [
+     "emotional expression",
+     "感情表現"
+    ]
+   ]
+  },
+  {
+   "id": "ch07-b",
+   "kind": "practice",
+   "ch": 7,
+   "title": "Placing emotions on two axes",
+   "en": "2つの軸で感情を置いてみる",
+   "fig": "va",
+   "figNote": "Schematic (simplified from Russell’s 1980 circumplex; positions approximate)",
+   "lab": "emotion",
+   "task": "In the EMOTION LAB you record the emotion you perceived (several, or “can’t tell”), its position on the two axes, the cues you used and your confidence. It is practice in putting evidence into words, not in guessing a right answer.",
+   "note": "Human recordings for the EMOTION LAB are not yet available (script E-01 to E-12). You can load your own recordings to try it."
+  },
+  {
+   "id": "ch08-a",
+   "kind": "lesson",
+   "ch": 8,
+   "title": "Perceived intent and observable cues",
+   "en": "聞こえた意図と、確かめられる手がかり",
+   "lead": "The same “That’s great” can be sincere agreement, sarcasm or a way to wrap up the conversation. Pragmatics studies what utterances are used to do.",
+   "body": [
+    "Utterances are not only information but also <b>acts</b>: requesting, promising, apologising (Austin, 1962; Searle, 1969). Meaning beyond the literal words, <b>implicature</b>, can come from context (Grice, 1975); sarcasm is the classic case.",
+    "The key in judging intent is to separate <b>observable cues</b> from <b>inference</b>. “The final pitch rises” and “‘great’ is long and stressed” are observations. “They actually disagree” is an inference.",
+    "Intent depends heavily on context. With no context given, writing why the judgment splits (“could be a question or a request”) is itself a good evaluation."
+   ],
+   "key": [
+    "An utterance is information and an act",
+    "Write observation and inference separately",
+    "Without context, explain why it splits"
+   ],
+   "terms": [
+    [
+     "pragmatics",
+     "語用論"
+    ],
+    [
+     "speech act",
+     "発話行為"
+    ],
+    [
+     "implicature",
+     "含意"
+    ]
+   ]
+  },
+  {
+   "id": "ch08-b",
+   "kind": "practice",
+   "ch": 8,
+   "title": "From observation to inference",
+   "en": "観察から推測までの階段",
+   "fig": "ladder",
+   "figNote": "Schematic · this book’s own structure",
+   "lab": "intention",
+   "task": "In the INTENTION LAB you first judge intent without context, then read the context and judge again. If your judgment changes, note which cue you re-read.",
+   "note": "Human recordings for the INTENTION LAB are not yet available (script I-01 to I-10)."
+  },
+  {
+   "id": "ch09-a",
+   "kind": "lesson",
+   "ch": 9,
+   "title": "Naturalness is not fluency",
+   "en": "自然さと流暢さは違う",
+   "lead": "Spontaneous conversation naturally contains <b>fillers</b> such as “um”, <b>self-repairs</b> and hesitations mid-sentence. Read speech has fewer of these, and its pauses tend to fall at sentence boundaries.",
+   "body": [
+    "Read and spontaneous speech can be told apart to some extent by intonation and timing (Blaauw, 1994; Laan, 1997). But skilled speakers read naturally, and <b>the features overlap</b>, so no single cue settles it.",
+    "<b>Fluency</b> is whether speech flows without stumbling. <b>Naturalness</b> is whether it sounds plausible for that speaker in that situation. Conversation with no hesitation at all is fluent, yet can sound unnatural.",
+    "Over-acting (exaggerated intonation, for example) is also judged against the scene that was requested."
+   ],
+   "key": [
+    "Fillers, repairs and pause placement are cues",
+    "Features overlap, so don’t conclude from one",
+    "Fluent ≠ natural"
+   ],
+   "terms": [
+    [
+     "spontaneous speech",
+     "自発話"
+    ],
+    [
+     "read speech",
+     "読み上げ音声"
+    ],
+    [
+     "disfluency",
+     "非流暢性"
+    ]
+   ]
+  },
+  {
+   "id": "ch09-b",
+   "kind": "practice",
+   "ch": 9,
+   "title": "Ground truth comes from how it was recorded",
+   "en": "正解ラベルは、収録条件で決まる",
+   "table": {
+    "head": [
+     "Cue",
+     "More typical when read",
+     "More typical when spontaneous"
+    ],
+    "rows": [
+     [
+      "Fillers",
+      "Few",
+      "Many"
+     ],
+     [
+      "Self-repairs",
+      "Few",
+      "Present"
+     ],
+     [
+      "Pause position",
+      "Sentence and phrase boundaries",
+      "Also mid-phrase, while thinking"
+     ],
+     [
+      "Rate",
+      "Fairly steady",
+      "Fluctuates"
+     ],
+     [
+      "Wording",
+      "Close to written language",
+      "Spoken language"
+     ]
+    ]
+   },
+   "lab": "naturalness",
+   "task": "The NATURALNESS LAB records your guess (read or spontaneous) separately from how natural it sounded. The ground-truth label is set by the recording condition, not by how it sounds.",
+   "note": "The table shows general tendencies, not rules for every recording. Human recordings are not yet available (script N-01 to N-08)."
+  },
+  {
+   "id": "ch10-a",
+   "kind": "lesson",
+   "ch": 10,
+   "title": "Does the speech follow the instruction?",
+   "en": "指示どおりに話されているか",
+   "lead": "AI speech data and evaluation often come with instructions such as “read this calmly and slowly”. Speech adherence asks how far content, style and emotion instructions were followed.",
+   "body": [
+    "First, <b>content accuracy</b>. Compare with the script for <b>misreadings</b>, <b>deletions</b> and <b>insertions</b>, and record where each occurs.",
+    "Next, <b>style and emotion instructions</b>. Words like “calm” or “bright” leave room for interpretation, so the guideline should give concrete examples (anchor samples). If the instruction itself is ambiguous, raters should not fill the gap themselves; they record that the interpretation splits, which feeds back into the guideline.",
+    "Following the instruction and sounding good are separate questions. A delivery can be appealing and still fail adherence."
+   ],
+   "key": [
+    "Record misreadings, deletions and insertions with times",
+    "Raters don’t fill in ambiguous instructions",
+    "Rate adherence and quality separately"
+   ],
+   "terms": [
+    [
+     "speech adherence",
+     "指示への適合性"
+    ],
+    [
+     "misreading",
+     "誤読"
+    ],
+    [
+     "deletion / insertion",
+     "脱落・追加"
+    ]
+   ]
+  },
+  {
+   "id": "ch10-b",
+   "kind": "practice",
+   "ch": 10,
+   "title": "Worked example: content accuracy",
+   "en": "記入例：内容の正確性",
+   "example": [
+    [
+     "Script",
+     "明日の会議は、午後三時から第二会議室で行います。<br><i>Meeting at 3 pm in Room 2.</i>"
+    ],
+    [
+     "Speech (transcript)",
+     "明日の会議は、午後三時から会議室で行います。<br><i>Meeting at 3 pm in the meeting room.</i>"
+    ],
+    [
+     "Finding",
+     "1 deletion: 「第二」 “No. 2” (around 2.1 s)"
+    ],
+    [
+     "Observation",
+     "The word 「第二」 is omitted before 「会議室」."
+    ],
+    [
+     "Assessment",
+     "This changes the meaning: the listener cannot tell which room is meant."
+    ],
+    [
+     "Recommendation",
+     "Re-record, or flag the sample as failing content accuracy."
+    ]
+   ],
+   "task": "Errors are weighted by whether they change the meaning. A meaning-changing deletion is a serious failure, however good the delivery.",
+   "note": "A constructed example of the format, not a real evaluation."
+  },
+  {
+   "id": "part-iii",
+   "kind": "part",
+   "part": "III",
+   "num": "Part III",
+   "title": "Evaluating Audio Quality",
+   "en": "音響品質の評価",
+   "chapters": [
+    11,
+    12,
+    13,
+    14
+   ],
+   "goals": [
+    "Explain what sample rate and bit depth determine",
+    "Hear noise, sibilance, plosives, clipping and transients, and match them to figures",
+    "Separate what metrics can and cannot tell you"
+   ]
+  },
+  {
+   "id": "ch11-env",
+   "kind": "practice",
+   "ch": 11,
+   "title": "Fix the playback chain before judging",
+   "en": "評価の前に、再生環境をそろえる",
+   "fig": "chain",
+   "figNote": "Schematic",
+   "body": [
+    "What you hear is not the audio file itself but the result of passing it through software, converter, headphones, room and ears. Change any link and the sound changes.",
+    "So attach the playback setup to every record and never change equipment or volume mid-session. The full text of Chapter 11 will appear in the next edition."
+   ]
+  },
+  {
+   "id": "ch12-a",
+   "kind": "lesson",
+   "ch": 12,
+   "title": "Sample rate and bit depth",
+   "en": "サンプリング周波数とビット深度",
+   "lead": "Digital audio turns a continuous sound wave into numbers taken at regular intervals.",
+   "body": [
+    "How many values are taken per second is the <b>sample rate</b>. The highest frequency it can represent is half of it, the <b>Nyquist frequency</b> (Shannon, 1949): 24 kHz at 48 kHz, 12 kHz at 24 kHz. Higher components left in during conversion produce false tones (aliasing), so they are removed first by <b>anti-aliasing</b> filtering.",
+    "How finely each value is graded is the <b>bit depth</b>. Rounding to those steps is <b>quantization</b>; more steps mean smaller rounding error. Each bit adds about 6 dB of range: about 96 dB at 16 bits.",
+    "<b>Resampling</b> from 48 kHz to 24 kHz mainly removes content above 12 kHz. WAV (uncompressed) versus MP3 and similar (compressed) is a separate issue."
+   ],
+   "key": [
+    "Nyquist = half the sample rate",
+    "Bit depth = fineness (≈6 dB per bit)",
+    "Going to 24 kHz mainly loses content above 12 kHz"
+   ],
+   "terms": [
+    [
+     "sample rate",
+     "サンプリング周波数"
+    ],
+    [
+     "quantization",
+     "量子化"
+    ],
+    [
+     "aliasing",
+     "エイリアシング"
+    ]
+   ]
+  },
+  {
+   "id": "ch12-b",
+   "kind": "practice",
+   "ch": 12,
+   "title": "Conditions for a 24 vs 48 kHz comparison",
+   "en": "24 kHz と 48 kHz を比べる条件",
+   "canvas": "sg-sr",
+   "figNote": "Computed from a synthetic signal (simulation)",
+   "caption": "Spectrogram of the “24 kHz-equivalent” condition: almost nothing above the dotted line (11 kHz).",
+   "plays": [
+    "sr-48",
+    "sr-24"
+   ],
+   "lab": "samplerate",
+   "checklist": [
+    "Make both from one master, with anti-aliasing",
+    "Match their levels (RMS or loudness)",
+    "Log the playback device and output rate",
+    "Compare blind (e.g. ABX)"
+   ],
+   "note": "A different sample rate is not always audible. If the material has no high-frequency content, there is little to hear."
+  },
+  {
+   "id": "ch13-a",
+   "kind": "lesson",
+   "ch": 13,
+   "title": "Naming degradations precisely",
+   "en": "劣化の種類を言葉で区別する",
+   "lead": "“It sounds bad” can’t be fixed. Say what happens, when, and how much.",
+   "body": [
+    "<b>Noise floor</b>: the constant background noise even in silent parts (air conditioning, equipment). <b>Sibilance</b>: high “s” energy so strong it stings. <b>Plosive (pop)</b>: a low thump when the breath of /p/ or /b/ hits the microphone.",
+    "<b>Clipping</b>: the signal exceeds the maximum that can be recorded, flattening the wave tops; it is heard as <b>distortion</b>. <b>Transient</b>: a very short sudden change, such as a click at an edit point. <b>Dropout</b>: a momentary gap or loss.",
+    "Others include codec <b>artifacts</b>, the “underwater” sound of heavy noise reduction, and room <b>reverberation</b>. Always record <b>time</b> and <b>severity</b>."
+   ],
+   "key": [
+    "Degradations have names",
+    "Always add time and severity",
+    "Write guesses about causes apart from observations"
+   ],
+   "terms": [
+    [
+     "sibilance",
+     "歯擦音"
+    ],
+    [
+     "clipping",
+     "クリッピング"
+    ],
+    [
+     "transient",
+     "過渡音"
+    ]
+   ]
+  },
+  {
+   "id": "ch13-b",
+   "kind": "practice",
+   "ch": 13,
+   "title": "Hear it, see it, match them",
+   "en": "聴いて、見て、対応づける",
+   "canvas": "sg-sib",
+   "figNote": "Computed from a synthetic signal (simulation)",
+   "caption": "Schematic with sibilance raised by 12 dB. The dark bands above 4 kHz correspond to the “s”.",
+   "plays": [
+    "clean",
+    "snr-20",
+    "sib-12",
+    "clip-2",
+    "click"
+   ],
+   "lab2": [
+    "noise",
+    "sibilance"
+   ],
+   "task": "Listen to the five sounds and name each degradation. In the two labs the figures switch to match whatever you play.",
+   "note": "All synthetic. In real recordings these vary with speaker, microphone and room."
+  },
+  {
+   "id": "ch14-a",
+   "kind": "lesson",
+   "ch": 14,
+   "title": "What metrics can and cannot tell",
+   "en": "測定値でわかること、わからないこと",
+   "lead": "Metrics make evaluations checkable. But a metric is not, by itself, a quality score.",
+   "body": [
+    "<b>RMS</b> is the average level over a stretch; <b>peak</b> is the instantaneous maximum. A very small gap between them (the <b>crest factor</b>) suggests heavy compression or clipping. <b>LUFS</b> is a programme-loudness unit designed to track perceived loudness, defined in ITU-R BS.1770.",
+    "<b>SNR</b> (signal-to-noise ratio) expresses the ratio of signal to noise in dB. Measuring it requires deciding what counts as signal and what as noise, and the value depends on that decision.",
+    "Automatic F0 tracking is error-prone with breathy or creaky voices and in noise (octave errors, for example). Check metrics by listening before you rely on them. <b>The relationship between subjective quality and objective metrics depends on purpose and material.</b>"
+   ],
+   "key": [
+    "RMS, peak, LUFS and SNR measure different things",
+    "Always state the method and the segment",
+    "Check metrics by ear before using them"
+   ],
+   "terms": [
+    [
+     "RMS",
+     "二乗平均平方根"
+    ],
+    [
+     "LUFS",
+     "ラウドネス単位"
+    ],
+    [
+     "signal-to-noise ratio",
+     "信号対雑音比"
+    ]
+   ]
+  },
+  {
+   "id": "ch14-b",
+   "kind": "practice",
+   "ch": 14,
+   "title": "Values computed in this page",
+   "en": "この画面で計算した値",
+   "metrics": [
+    "clean",
+    "snr-20",
+    "clip-2",
+    "click"
+   ],
+   "figNote": "Computed by this page from synthetic signals",
+   "task": "These values were just computed by your device. For the clipped sound, check that the crest factor drops and flat runs (traces of clipped tops) appear. For the noisy sound RMS goes up, which does not mean it got “better”.",
+   "note": "LUFS is not shown, because the K-weighting and gating implementation has not been verified."
+  },
+  {
+   "id": "part-iv",
+   "kind": "part",
+   "part": "IV",
+   "num": "Part IV",
+   "title": "AI Speech Evaluation and QA",
+   "en": "AI音声評価と品質管理",
+   "chapters": [
+    15,
+    16,
+    17,
+    18,
+    19
+   ],
+   "goals": [
+    "Choose MOS, pairwise comparison or ABX to fit the purpose",
+    "Write comments split into observation, assessment and recommendation",
+    "Explain why agreement is checked with chance-corrected statistics"
+   ]
+  },
+  {
+   "id": "ch15-ai",
+   "kind": "practice",
+   "ch": 15,
+   "title": "AI speech and human evaluation",
+   "en": "AI音声と人間の評価",
+   "table": {
+    "head": [
+     "Technology",
+     "Input → output"
+    ],
+    "rows": [
+     [
+      "TTS (speech synthesis)",
+      "Text → speech"
+     ],
+     [
+      "ASR (speech recognition)",
+      "Speech → text"
+     ],
+     [
+      "Voice conversion (VC)",
+      "Speech → speech in another voice"
+     ],
+     [
+      "Speech-to-speech",
+      "Speech → speech (translation, response…)"
+     ]
+    ]
+   },
+   "body": [
+    "Typical AI speech problems include misreadings, unnatural intonation, emotion that doesn’t fit the context, noise or metallic timbre, and instability where the same text comes out differently each time.",
+    "Many of these are hard to capture with automatic metrics, so human evaluation is needed (King, 2014). The full text of Chapter 15 will appear in the next edition."
+   ]
+  },
+  {
+   "id": "ch16-a",
+   "kind": "lesson",
+   "ch": 16,
+   "title": "Choose the method for the question",
+   "en": "目的に合わせて評価方法を選ぶ",
+   "lead": "The method follows from what you want to know. No single method does everything.",
+   "body": [
+    "A <b>MOS</b> (mean opinion score) test rates each sample on an absolute scale, often five points, and averages over many raters. It is defined for telephone speech quality in ITU-T P.800, with a crowdsourcing procedure in ITU-T P.808. For noise suppression, ITU-T P.835 rates speech, background noise and overall quality separately.",
+    "<b>Pairwise comparison</b> asks which of two samples is better (or by how much) and suits small differences. <b>A/B test</b> is the general name for comparing two. An <b>ABX test</b> checks whether a difference can be heard at all.",
+    "In every method: <b>blinding</b> (raters don’t know which condition is which), <b>randomised</b> order, and <b>control conditions</b> such as anchor samples."
+   ],
+   "key": [
+    "MOS = absolute, pairwise = relative, ABX = discrimination",
+    "Blinding, randomisation, controls",
+    "Use standards within their scope"
+   ],
+   "terms": [
+    [
+     "mean opinion score (MOS)",
+     "平均オピニオン評点"
+    ],
+    [
+     "pairwise comparison",
+     "一対比較"
+    ],
+    [
+     "ABX test",
+     "ABXテスト"
+    ]
+   ]
+  },
+  {
+   "id": "ch16-b",
+   "kind": "practice",
+   "ch": 16,
+   "title": "Methods compared, and ABX practice",
+   "en": "方法の比較と、ABX の練習",
+   "table": {
+    "head": [
+     "Method",
+     "Question answered",
+     "Good for"
+    ],
+    "rows": [
+     [
+      "MOS (absolute)",
+      "What score is this sample?",
+      "Ranking overall quality across many conditions"
+     ],
+     [
+      "Pairwise",
+      "Is A or B better?",
+      "Small differences, before/after"
+     ],
+     [
+      "ABX",
+      "Is X the same as A or B?",
+      "Whether a difference is audible at all"
+     ]
+    ]
+   },
+   "lab": "abx",
+   "body": [
+    "Note: ITU-T P.800 and related standards are for evaluating telecommunication speech quality. They are not standards for evaluating emotion or speaker intent, and this book does not apply their names to such evaluations."
+   ],
+   "task": "In the ABX LAB, run 16 trials of “no clipping vs. light clipping” and record your score and the probability of doing that well by chance."
+  },
+  {
+   "id": "ch17-a",
+   "kind": "lesson",
+   "ch": 17,
+   "title": "Annotation: turning judgments into data",
+   "en": "アノテーション：判断を、使えるデータにする",
+   "lead": "Annotation attaches judgments and information to audio as labels, producing data for machine learning and quality control.",
+   "body": [
+    "First decide the <b>unit</b>: the whole file, each sentence, or a moment in time. Then the <b>label types</b>: <b>categories</b> such as “noise” or “clipping”, <b>ordinal scales</b> such as 1–5, and <b>timestamps</b> for where problems occur.",
+    "Always record the <b>evidence</b>. Split comments into <b>observation</b> (what was heard), <b>assessment</b> (how it changed the rating) and <b>recommendation</b>. Splitting them lets other raters and developers see where they agree and where judgment diverged.",
+    "Not forcing a score when unsure is part of quality. Record <b>confidence</b>, and choose <b>cannot judge</b> or <b>on hold</b> when you can’t decide."
+   ],
+   "key": [
+    "Decide unit, labels, scale and timing first",
+    "Split observation / assessment / recommendation",
+    "Confidence and “on hold” are valid answers"
+   ],
+   "terms": [
+    [
+     "annotation",
+     "アノテーション"
+    ],
+    [
+     "ordinal scale",
+     "順序尺度"
+    ],
+    [
+     "confidence",
+     "確信度"
+    ]
+   ]
+  },
+  {
+   "id": "ch17-b",
+   "kind": "practice",
+   "ch": 17,
+   "title": "The comment template",
+   "en": "評価コメントの型",
+   "example": [
+    [
+     "Observation",
+     "The final phrase contains a noticeable rise in pitch.<br>文末の句で、高さがはっきり上がっている。"
+    ],
+    [
+     "Assessment",
+     "This may weaken the impression of finality in the given context.<br>この文脈では、言い切りの印象を弱める可能性がある。"
+    ],
+    [
+     "Recommendation",
+     "Consider a more controlled final pitch contour if a decisive delivery is required.<br>断定的な話し方が求められる場合は、文末の高さの動きを抑えることを検討する。"
+    ]
+   ],
+   "lab": "annotation",
+   "task": "In the ANNOTATION LAB, listen to “Pairwise B”, pick one problem, write a comment in this three-part form, and export it as CSV or JSON.",
+   "note": "Records are stored only in your own browser."
+  },
+  {
+   "id": "ch18-a",
+   "kind": "lesson",
+   "ch": 18,
+   "title": "Seven evaluation axes (proposal v0.1)",
+   "en": "7つの評価軸（提案モデル v0.1）",
+   "lead": "This book proposes seven evaluation axes for Japanese speech, as a first draft.",
+   "body": [
+    "① <b>Acoustic fidelity</b> (no noise, distortion or dropouts) ② <b>Intelligibility</b> (can the words be understood) ③ <b>Prosodic appropriateness</b> (pitch, rate and pauses fit content and context) ④ <b>Emotional fit</b> (sounds like the requested emotion) ⑤ <b>Intent conveyance</b> (the purpose comes across) ⑥ <b>Naturalness</b> (plausible for this speaker and situation) ⑦ <b>Instruction adherence</b> (follows script and instructions).",
+    "Each axis’s definition, exclusions, 1–5 rubric and cannot-judge rules are in Guideline v0.1.",
+    "<b>Never add the seven scores into one “overall quality score”.</b> Which axes matter depends on the purpose (e.g. ①②⑦ for read speech, ③④⑤ for emotional delivery). The model is an <b>unvalidated proposal</b>; its validity and reliability still need testing with raters."
+   ],
+   "key": [
+    "Choose axes to fit the purpose",
+    "Never sum them into one score",
+    "An unvalidated proposal"
+   ],
+   "terms": [
+    [
+     "evaluation dimension",
+     "評価軸"
+    ],
+    [
+     "exclusion criteria",
+     "除外条件"
+    ],
+    [
+     "rubric",
+     "ルーブリック"
+    ]
+   ]
+  },
+  {
+   "id": "ch18-b",
+   "kind": "practice",
+   "ch": 18,
+   "title": "Rubric example: prosodic appropriateness",
+   "en": "採点基準の例：韻律の適切性",
+   "table": {
+    "head": [
+     "Score",
+     "Criterion"
+    ],
+    "rows": [
+     [
+      "5",
+      "Pitch, rate and pauses fit content and context; nothing unnatural draws attention"
+     ],
+     [
+      "4",
+      "About one small oddity, with no effect on how the meaning comes across"
+     ],
+     [
+      "3",
+      "Several noticeable oddities, but the meaning is conveyed correctly"
+     ],
+     [
+      "2",
+      "Misplaced boundaries or emphasis could cause misunderstanding"
+     ],
+     [
+      "1",
+      "Prosody does not fit the content and hinders understanding"
+     ],
+     [
+      "N/A",
+      "Prosody cannot be judged because of noise, dropouts etc. (record why)"
+     ]
+    ]
+   },
+   "body": [
+    "Exclusions: noise and distortion belong to “acoustic fidelity” and misreadings to “instruction adherence”; they are not penalised here."
+   ],
+   "note": "These criteria are this book’s proposal (v0.1), to be revised while collecting boundary cases and anchor samples and checking inter-rater agreement."
+  },
+  {
+   "id": "ch20-a",
+   "kind": "lesson",
+   "ch": 20,
+   "title": "A worked pairwise comparison",
+   "en": "一対比較の評価実例",
+   "lead": "Now a pairwise comparison with two samples you can actually hear, and a written report. The samples are synthetic, so exactly what was done to them is known.",
+   "body": [
+    "<b>A</b>: a schematic utterance “sa-i-o” (no degradation). <b>B</b>: the same material with ① pink noise added (SNR 32 dB), ② hard clipping at 55% of peak, and ③ one click near 0.62 s. A and B are matched in RMS (average level).",
+    "Only one axis is rated: acoustic fidelity. Normally the rater would listen without knowing the processing. This spread lets you check, with the processing known, how observations, measurements and perception line up.",
+    "The values on the right were just computed by your device from A and B."
+   ],
+   "key": [
+    "Match levels before comparing",
+    "Rate one axis at a time",
+    "Line up processing, observation and measurement"
+   ],
+   "terms": [
+    [
+     "pairwise comparison",
+     "一対比較"
+    ],
+    [
+     "acoustic fidelity",
+     "音響的忠実度"
+    ]
+   ]
+  },
+  {
+   "id": "ch20-b",
+   "kind": "practice",
+   "ch": 20,
+   "title": "Evaluation report (EN / JA)",
+   "en": "評価レポート（日英）",
+   "plays": [
+    "pair-a",
+    "pair-b"
+   ],
+   "figNote": "Measurements computed by this page from synthetic signals",
+   "metrics": [
+    "pair-a",
+    "pair-b"
+   ],
+   "example": [
+    [
+     "Verdict",
+     "Acoustic fidelity: A is better (confidence: high)<br>音響的忠実度：A が良い（確信度：高）"
+    ],
+    [
+     "Observation",
+     "B has broadband background noise throughout, a brief click near 0.62 s, and a slightly harsh, distorted quality on louder vowels."
+    ],
+    [
+     "Assessment",
+     "These do not prevent understanding, but they lower acoustic fidelity relative to A."
+    ],
+    [
+     "Recommendation",
+     "Check gain staging to avoid clipping, and inspect the edit around 0.62 s."
+    ]
+   ],
+   "note": "The verdict and comments are a worked example for synthetic signals whose processing is known. In a real evaluation the rater would not know the processing."
+  },
+  {
+   "id": "ch19-a",
+   "kind": "lesson",
+   "ch": 19,
+   "title": "Agreement beyond chance",
+   "en": "一致しているか、偶然か",
+   "lead": "Ratings are reliable when the same rater gets similar results on repeat (<b>intra-rater reliability</b>) and different raters do too (<b>inter-rater reliability</b>).",
+   "body": [
+    "The simplest index is <b>raw agreement</b>, but with two choices even guessing agrees about half the time. Chance-corrected indices are used instead: <b>Cohen’s κ</b> for two raters (Cohen, 1960), and <b>Krippendorff’s α</b>, which handles more raters, missing data and different scale types (Hayes & Krippendorff, 2007).",
+    "Interpretation guides exist (e.g. Landis & Koch, 1977), but the level required depends on the purpose; they are not pass marks.",
+    "When agreement is low, <b>analyse the disagreements</b>. Most come from vague definitions or missing boundary cases. Run <b>calibration</b> with anchor samples and revise the guideline."
+   ],
+   "key": [
+    "Raw agreement can’t separate out chance",
+    "When to use κ and when α",
+    "Disagreement is material for the guideline"
+   ],
+   "terms": [
+    [
+     "inter-rater reliability",
+     "評価者間信頼性"
+    ],
+    [
+     "Cohen’s kappa",
+     "カッパ係数"
+    ],
+    [
+     "calibration",
+     "キャリブレーション"
+    ]
+   ]
+  },
+  {
+   "id": "ch19-b",
+   "kind": "practice",
+   "ch": 19,
+   "title": "Computing kappa by hand",
+   "en": "κ の計算例",
+   "kappa": {
+    "a": 40,
+    "b": 10,
+    "c": 5,
+    "d": 45
+   },
+   "figNote": "Calculation with fictional numbers (not measured data)",
+   "body": [
+    "Suppose two raters label 100 samples “problem / no problem”."
+   ],
+   "task": "Try changing the counts. For example, when nearly everything is “no problem” for both raters, agreement can be high while κ is low.",
+   "note": "This is not an agreement figure computed from the author’s or the labs’ records."
+  }
+ ],
+ "back": {
+  "limits": {
+   "id": "limits",
+   "kind": "lesson",
+   "ch": null,
+   "title": "Limitations and future validation",
+   "en": "この先行版の限界と、今後の検証",
+   "lead": "This is an unfinished textbook that puts scientific accuracy first. What it does not yet do is stated here.",
+   "body": [
+    "<b>Audio</b>: experiments that need human speech (emotion, intent, naturalness, real-speech pitch and prosody) have no recordings yet. Synthetic signals are never used as a stand-in for human voices. The recording script and specification are in the appendix.",
+    "<b>Evaluation model</b>: the five layers and seven axes are this book’s proposals and have not been validated with raters. Validation will need repeated ratings by several raters, intra- and inter-rater agreement, and a set of anchor and boundary samples.",
+    "<b>Numbers</b>: no measured accuracy, reproducibility or inter-rater agreement appears in this book. A figure of “about 90% reliability” seen in a job posting is that employer’s guidance, not this book’s pass mark or an international standard.",
+    "<b>Missing chapters</b>: the full text of Chapters 11 and 15 and the Chapter 20 exercises will appear in the next edition."
+   ],
+   "key": [],
+   "terms": []
+  }
+ },
+ "prose": {
+  "about": {
+   "title": "About this book",
+   "en": "この本について",
+   "html": "\n<p>This is an introduction to <b>hearing</b> differences in voices, <b>measuring</b> them and <b>putting the judgment into words others can check</b>. From the basics of acoustics, psychoacoustics and phonetics to AI speech evaluation, annotation and reliability, it is built to be learned by listening.</p>\n<p>It is an <b>independent, self-published educational resource</b>. It is not an official, certified or endorsed material of any company or organisation, nor preparation material for any hiring test. </p>\n<p>How it was made: planned and supervised by the author, Tsuyoshi Yamashita, with text, figures and code drafted with AI assistance (Anthropic’s Claude). The author’s review of the text is in progress.</p>\n<dl class=\"legend\"><dt>Schematic</dt><dd>Shows an idea; not a measurement</dd><dt>Computed from a synthetic signal</dt><dd>Figures and values this page computes from sounds it generates</dd><dt>Fictional numbers</dt><dd>Examples that show how a calculation works</dd></dl>"
+  },
+  "english": {
+   "title": "Overview",
+   "en": "概要",
+   "lang": "en",
+   "html": "\n<p><b>VOICE EVALUATION</b> is an interactive textbook on how to listen to speech critically, describe what is heard in verifiable terms, and turn those judgments into reliable annotation data for speech technology. This is the English edition; the original is Japanese.</p>\n<p>The preview edition covers acoustics, hearing, speech production, prosody, vocal emotion, speaker intention, read vs. spontaneous speech, speech adherence, digital audio, degradations and artifacts, listening-test methods (MOS, pairwise, ABX), annotation, guideline design, and inter-rater reliability.</p>\n<p>Ten listening labs run in the browser. Labs that need human speech are clearly marked as <i>not yet recorded</i>; synthetic signals are never presented as human voices. All metrics shown are computed live from synthetic stimuli. No listening accuracy or agreement figures are reported, because none have been measured yet.</p>\n<p>Japanese examples (pitch accent, sample sentences) are kept in Japanese with English glosses, because the evaluation framework is designed for Japanese speech.</p>"
+  },
+  "howto": {
+   "title": "How to use this book",
+   "en": "この本の使い方",
+   "html": "\n<p>Read the idea on the <b>left page</b> of each spread; listen, look, compare and write on the <b>right page</b>.</p>\n<dl class=\"howto\"><div class=\"row\"><dt>▶ button</dt><dd>Plays a synthetic signal computed on the spot. Press again to stop.</dd></div>\n<div class=\"row\"><dt>LAB</dt><dd>Opens a listening lab. All ten labs are also under “Labs” at the top.</dd></div>\n<div class=\"row\"><dt>Key points</dt><dd>What to take away from the spread.</dd></div>\n<div class=\"row\"><dt>Terms</dt><dd>English terms with their Japanese equivalents, also collected in the glossary.</dd></div></dl>\n<p class=\"caution\"><b>Before you listen</b>: start with the volume low. Headphones are recommended, but avoid long continuous listening.</p>"
+  }
+ },
+ "profile": {
+  "title": "About the author",
+  "en": "著者について",
+  "html": "\n<p class=\"pf-name\">Tsuyoshi Yamashita<span>山下剛史</span></p>\n<p class=\"pf-role\">Director, HYOGEN LAB 408 (表現科学研究所)</p>\n<ul class=\"pf\">\n<li>Entered voice and music as a vocalist after high school; about 30 years as a performer.</li>\n<li>Teaching voice since 2006; about 200 students to date at his voice school Koejuku (声塾), mainly singing, coached through spoken instruction.</li>\n<li>Coached voice actress Kaori Maeda and singer Diana Garnet; voice direction on Kenta Matsukuma’s solo debut.</li>\n<li>Practical production experience with RVC voice-conversion models.</li>\n<li>Recording equipment: Neumann KU100 (binaural head), Neumann U87 Ai.</li>\n<li>Published a modern Japanese rendering of Zeami’s <i>Fūshikaden</i>; preprint on Jxiv (ORCID 0009-0009-9914-4824).</li>\n</ul>\n<p class=\"pf-note\">Role in this book: concept, structure and supervision. He has no formal training in audio engineering; this book is also part of a structured study of acoustics and evaluation methodology. Biography is self-reported and includes items awaiting confirmation.</p>"
+ },
+ "refs": [
+  [
+   "Standards (status checked on the ITU website, 6 December 2026)",
+   [
+    "ITU-T Recommendation P.800 (08/1996). Methods for subjective determination of transmission quality. Scope: subjective quality of transmitted speech (ACR, DCR, CCR).",
+    "ITU-T Recommendation P.808 (06/2021). Subjective evaluation of speech quality with a crowdsourcing approach. Scope: subjective speech quality evaluated through crowdsourcing.",
+    "ITU-T Recommendation P.835 (07/2026). Subjective test methodology for evaluating speech communication systems and terminals providing noise suppression functionality. Scope: systems with noise suppression (three scales: speech, background noise, overall).",
+    "ITU-R Recommendation BS.1116-3 (02/2015). Methods for the subjective assessment of small impairments in audio systems.",
+    "ITU-R Recommendation BS.1770-5 (11/2023). Algorithms to measure audio programme loudness and true-peak audio level.",
+    "ITU-T Recommendation P.85 (06/1994). A method for subjective performance assessment of the quality of speech voice output devices.",
+    "ISO 226:2023. Acoustics — Normal equal-loudness-level contours.",
+    "ISO 7029:2017. Acoustics — Statistical distribution of hearing thresholds related to age and gender."
+   ]
+  ],
+  [
+   "Acoustics, hearing and speech production",
+   [
+    "Fant, G. (1960). Acoustic Theory of Speech Production. Mouton.",
+    "Stevens, K. N. (1998). Acoustic Phonetics. MIT Press.",
+    "Johnson, K. (2012). Acoustic and Auditory Phonetics (3rd ed.). Wiley-Blackwell.",
+    "Titze, I. R. (1994). Principles of Voice Production. Prentice Hall.",
+    "Moore, B. C. J. (2012). An Introduction to the Psychology of Hearing (6th ed.). Brill.",
+    "Zwicker, E., & Fastl, H. (2007). Psychoacoustics: Facts and Models (3rd ed.). Springer.",
+    "Wier, C. C., Jesteadt, W., & Green, D. M. (1977). Frequency discrimination as a function of frequency and sensation level. JASA, 61(1), 178–184.",
+    "Shannon, C. E. (1949). Communication in the presence of noise. Proceedings of the IRE, 37(1), 10–21."
+   ]
+  ],
+  [
+   "Prosody, emotion, intent and naturalness",
+   [
+    "Pierrehumbert, J. B., & Beckman, M. E. (1988). Japanese Tone Structure. MIT Press.",
+    "Vance, T. J. (2008). The Sounds of Japanese. Cambridge University Press.",
+    "Sacks, H., Schegloff, E. A., & Jefferson, G. (1974). A simplest systematics for the organization of turn-taking for conversation. Language, 50(4), 696–735.",
+    "Russell, J. A. (1980). A circumplex model of affect. Journal of Personality and Social Psychology, 39(6), 1161–1178.",
+    "Banse, R., & Scherer, K. R. (1996). Acoustic profiles in vocal emotion expression. Journal of Personality and Social Psychology, 70(3), 614–636.",
+    "Scherer, K. R. (2003). Vocal communication of emotion: A review of research paradigms. Speech Communication, 40(1–2), 227–256.",
+    "Juslin, P. N., & Laukka, P. (2003). Communication of emotions in vocal expression and music performance: Different channels, same code? Psychological Bulletin, 129(5), 770–814.",
+    "Austin, J. L. (1962). How to Do Things with Words. Oxford University Press.",
+    "Searle, J. R. (1969). Speech Acts. Cambridge University Press.",
+    "Grice, H. P. (1975). Logic and conversation. In P. Cole & J. L. Morgan (Eds.), Syntax and Semantics 3: Speech Acts (pp. 41–58). Academic Press.",
+    "Blaauw, E. (1994). The contribution of prosodic boundary markers to the perceptual difference between read and spontaneous speech. Speech Communication, 14(4), 359–375.",
+    "Laan, G. P. M. (1997). The contribution of intonation, segmental durations, and spectral features to the perception of a spontaneous and a read speaking style. Speech Communication, 22(1), 43–65."
+   ]
+  ],
+  [
+   "Evaluation methods and reliability",
+   [
+    "King, S. (2014). Measuring a decade of progress in Text-to-Speech. Loquens, 1(1), e006. doi:10.3989/loquens.2014.006",
+    "Macmillan, N. A., & Creelman, C. D. (2005). Detection Theory: A User’s Guide (2nd ed.). Lawrence Erlbaum.",
+    "Cohen, J. (1960). A coefficient of agreement for nominal scales. Educational and Psychological Measurement, 20(1), 37–46.",
+    "Landis, J. R., & Koch, G. G. (1977). The measurement of observer agreement for categorical data. Biometrics, 33(1), 159–174.",
+    "Hayes, A. F., & Krippendorff, K. (2007). Answering the call for a standard reliability measure for coding data. Communication Methods and Measures, 1(1), 77–89.",
+    "Krippendorff, K. (2018). Content Analysis: An Introduction to Its Methodology (4th ed.). SAGE."
+   ]
+  ]
+ ],
+ "glossary": [
+  [
+   "ABX test",
+   "ABXテスト",
+   "Answer whether X matches reference A or B, to check whether a difference is audible"
+  ],
+  [
+   "annotation",
+   "アノテーション",
+   "Attaching labels and judgments to audio so it can be used as data"
+  ],
+  [
+   "anti-aliasing",
+   "アンチエイリアシング",
+   "Removing components above the Nyquist frequency before sampling"
+  ],
+  [
+   "blind evaluation",
+   "ブラインド評価",
+   "Evaluating without being told the conditions"
+  ],
+  [
+   "calibration",
+   "キャリブレーション",
+   "Aligning raters’ judgments with anchor samples"
+  ],
+  [
+   "clipping",
+   "クリッピング",
+   "The signal exceeds full scale and the waveform tops are cut off"
+  ],
+  [
+   "Cohen’s kappa",
+   "Cohen の κ",
+   "Agreement between two raters, corrected for chance"
+  ],
+  [
+   "formant",
+   "フォルマント",
+   "A frequency band strengthened by vocal-tract resonance"
+  ],
+  [
+   "fundamental frequency (F0)",
+   "基本周波数",
+   "Vocal-fold vibrations per second; a measurable quantity"
+  ],
+  [
+   "inter-rater reliability",
+   "評価者間信頼性",
+   "How well different raters agree"
+  ],
+  [
+   "intonation",
+   "イントネーション",
+   "Pitch movement across an utterance"
+  ],
+  [
+   "intra-rater reliability",
+   "評価者内信頼性",
+   "How consistent one rater is on repeat"
+  ],
+  [
+   "Krippendorff’s alpha",
+   "Krippendorff の α",
+   "Agreement index handling several raters, missing data and scale types"
+  ],
+  [
+   "loudness",
+   "ラウドネス",
+   "Perceived loudness; LUFS is a programme-loudness unit"
+  ],
+  [
+   "mean opinion score (MOS)",
+   "平均オピニオン評点",
+   "The average of absolute ratings by many raters"
+  ],
+  [
+   "mora",
+   "モーラ",
+   "The timing unit of Japanese"
+  ],
+  [
+   "noise floor",
+   "ノイズフロア",
+   "The level of the constant background noise"
+  ],
+  [
+   "Nyquist frequency",
+   "ナイキスト周波数",
+   "Half the sample rate; the highest frequency that can be represented"
+  ],
+  [
+   "pairwise comparison",
+   "一対比較",
+   "Judging which of two samples is better"
+  ],
+  [
+   "plosive (pop)",
+   "破裂音（ポップ）",
+   "A low thump when the breath of /p/ etc. hits the microphone"
+  ],
+  [
+   "prosody",
+   "プロソディ",
+   "Pitch, duration, intensity and pauses: the shape of speech"
+  ],
+  [
+   "sibilance",
+   "歯擦音",
+   "High fricative energy of “s” sounds; harsh when too strong"
+  ],
+  [
+   "signal-to-noise ratio (SNR)",
+   "信号対雑音比",
+   "Ratio of signal to noise power, in dB"
+  ],
+  [
+   "spectrogram",
+   "スペクトログラム",
+   "Frequency content over time, shown as shading"
+  ],
+  [
+   "spontaneous speech",
+   "自発話",
+   "Speech produced without a script"
+  ],
+  [
+   "transient",
+   "過渡音",
+   "A very short sudden change, such as a click"
+  ]
+ ],
+ "appendix": {
+  "title": "Appendix: recording script (excerpt)",
+  "en": "付録：音源収録台本（抜粋）",
+  "html": "\n<p>Recordings for the human-speech labs follow a script and spec (full text in recording-script.md, in Japanese).</p>\n<table class=\"tbl\"><thead><tr><th>ID</th><th>Lab</th><th>Content</th></tr></thead><tbody>\n<tr><td>P-01–08</td><td>Prosody</td><td>One sentence read with different rate, intonation, pauses and emphasis</td></tr>\n<tr><td>E-01–12</td><td>Emotion</td><td>A neutral sentence read with an instructed emotional expression (expression, not inner state)</td></tr>\n<tr><td>I-01–10</td><td>Intent</td><td>One sentence read as question, request, command, empathy or sarcasm, plus a context sentence</td></tr>\n<tr><td>N-01–08</td><td>Naturalness</td><td>Talk freely on a topic, then read the transcript of that talk as a script</td></tr></tbody></table>\n<p><b>Spec</b>: 48 kHz / 24-bit / mono WAV; fixed mic distance; peaks below about −6 dBFS; unprocessed original kept. Signed consent from each speaker, with the permitted scope of publication.</p>"
+ }
+}

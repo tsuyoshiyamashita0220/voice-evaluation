@@ -1,0 +1,14 @@
+{
+ "schema": "ve-audio-manifest/0.1",
+ "note": "人間の音声の管理表。status が recorded で file が存在するものだけを実験室が再生する。合成信号はここに載せない（labs.js がその場で生成する）。",
+ "spec": {"sample_rate_hz": 48000, "bit_depth": 24, "channels": 1, "format": "WAV (PCM)", "peak_max_dbfs": -6, "processing": "none (no compression, noise reduction or EQ on the master)", "consent": "signed consent form required; record allowed scope of publication"},
+ "recordings": [
+  {"id": "P-01", "lab": "prosody", "script_id": "P-01", "condition": "基準（中立・通常速度）", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""},
+  {"id": "P-02", "lab": "prosody", "script_id": "P-02", "condition": "速い", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""},
+  {"id": "P-03", "lab": "prosody", "script_id": "P-03", "condition": "文末上昇", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""},
+  {"id": "E-01", "lab": "emotion", "script_id": "E-01", "condition": "表現指示：喜び", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""},
+  {"id": "I-01", "lab": "intention", "script_id": "I-01", "condition": "意図指示：質問", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""},
+  {"id": "N-01", "lab": "naturalness", "script_id": "N-01", "condition": "自発話（正解ラベル：spontaneous）", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""},
+  {"id": "N-02", "lab": "naturalness", "script_id": "N-02", "condition": "N-01 の書き起こしを台本読み（正解ラベル：read）", "speaker": "", "file": "", "status": "not_recorded", "consent": "", "recorded_at": "", "equipment": ""}
+ ]
+}

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Evaluation — Reviewer Overview</title>
+<meta name="description" content="A three-minute overview of VOICE EVALUATION, an independent Japanese textbook and toolkit for speech evaluation, by Tsuyoshi Yamashita (HYOGEN LAB 408).">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice Evaluation — Reviewer Overview">
+<meta property="og:description" content="A three-minute overview: evaluation framework, listening demo, annotation example, QA approach and limitations.">
+<meta property="og:url" content="https://tsuyoshiyamashita0220.github.io/voice-evaluation/portfolio.html">
+<meta property="og:image" content="https://tsuyoshiyamashita0220.github.io/voice-evaluation/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="627">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23122A2D%22/%3E%3Cpath d=%22M5 16h3l2-6 3 12 3-16 3 14 2-4h6%22 stroke=%22%23B79560%22 stroke-width=%222.2%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600&family=Noto+Sans+JP:wght@400;700&display=swap">
+<style>
+/* VOICE   calm, exact, reviewer-facing: a lab report, not a sales page
+   IDEA    the first page of a technical dossier: finding first, evidence after
+   PICTURE a live spectrogram of the B sample from the worked comparison, with A/B buttons beside it
+   COLOUR  deep teal ground for the opening band, ivory paper below, bronze for measured marks, sage for structure
+   TYPE    IBM Plex Sans for text and data, Plex Serif for section titles, Noto Sans JP for Japanese words */
+:root{color-scheme:light dark;--bg:light-dark(#F7F5ED,#0E1F21);--ink:light-dark(#1E2C2F,#E7ECE8);--sub:light-dark(#566668,#A6B8B3);--rule:light-dark(#D9D9CD,#29403F);--card:light-dark(#FFFFFF,#132A2C);--teal:#122A2D;--sage:#8BAFA5;--bronze:#B79560;--bronze-ink:light-dark(#7A5F33,#D2B27E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1120px;margin:0 auto}
+h2{font:600 clamp(24px,3vw,32px)/1.15 "IBM Plex Serif",serif;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 12px;max-width:70ch}a{color:inherit}
+.fig{position:relative;min-height:240px}.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+</style></head><body>
+
+<style>
+.hero{background:var(--teal);color:#F7F5ED}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.kicker{font-size:14px;color:var(--sage);margin:0 0 10px}
+.hero h1{font:600 clamp(34px,5vw,52px)/1.05 "IBM Plex Serif",serif;margin:0;text-wrap:balance}
+.hero .lead{font-size:17.5px;margin:16px 0 0;color:#E4EBE7}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;padding:0;list-style:none;font-size:14px;color:#CFDCD7}
+.facts b{display:block;font-size:22px;color:#F7F5ED;font-variant-numeric:tabular-nums}
+.demo{background:#F7F5ED;color:#1E2C2F;border-radius:14px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.demo .fig{min-height:210px;border:1px solid #D9D9CD;border-radius:10px;background:#F7F5ED}
+.demo-cap{font-size:13px;color:#566668;margin:8px 0 0}
+.btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.play{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 8px;border-radius:99px;border:1.5px solid var(--teal);background:#fff;color:var(--teal);font:600 15px "IBM Plex Sans",sans-serif;cursor:pointer;flex:1 1 140px}
+.play .ic{width:26px;height:26px;border-radius:50%;background:var(--teal);position:relative;flex:none}
+.play .ic::after{content:"";position:absolute;left:10px;top:7px;border-style:solid;border-width:6px 0 6px 9px;border-color:transparent transparent transparent #F7F5ED}
+.play.is-playing{background:var(--teal);color:#F7F5ED}.play.is-playing .ic{background:var(--bronze)}.play.is-playing .ic::after{left:8px;top:8px;border:0;width:10px;height:10px;background:var(--teal)}
+.play:focus-visible,.nav a:focus-visible{outline:2px solid var(--bronze);outline-offset:2px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.nav .scroll{display:flex;gap:4px;padding:6px max(5vw,16px);max-width:1220px;margin:0 auto}
+.nav a{flex:none;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+@media (max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <p class="kicker">Independent textbook and toolkit · Preview edition 0.1 · December 2026</p>
+    <h1>Voice Evaluation: turning what we hear into evidence others can check</h1>
+    <p class="lead">An interactive textbook, in English and Japanese, on speech perception, audio quality and AI voice assessment, written and supervised by Tsuyoshi Yamashita with AI assistance. It teaches listeners to separate measurement, perception and judgment, and to write annotations that can be audited.</p>
+    <ul class="facts"><li><b>17</b>chapters drafted of 20</li><li><b>10</b>listening labs</li><li><b>7</b>evaluation axes (unvalidated)</li><li><b>0</b>accuracy figures claimed</li></ul>
+  </div>
+  <div class="demo" aria-label="Listening demonstration">
+    <div class="fig"><canvas id="pf-sg" aria-label="Spectrogram of sample B, computed in your browser"></canvas></div>
+    <p class="demo-cap">Spectrogram of sample B, computed in your browser from a synthetic signal (0–16 kHz). The thin vertical line near 0.62 s is the inserted click.</p>
+    <div class="btns"><button type="button" class="play" data-play="pair-a"><span class="ic" aria-hidden="true"></span>Play A · clean</button><button type="button" class="play" data-play="pair-b"><span class="ic" aria-hidden="true"></span>Play B · degraded</button></div>
+  </div>
+</div></header>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#author">About the Author</a><a href="#background">Background</a><a href="#framework">Framework</a><a href="#demo">Listening Demo</a><a href="#annotation">Annotation</a><a href="#guideline">Guideline</a><a href="#qa">Quality Assurance</a><a href="#refs">References</a><a href="#limits">Limitations</a><a href="en.html">Open the textbook (English)</a><a href="index.html" lang="ja">日本語版</a>
+</div></nav>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.sec{border-bottom:1px solid var(--rule)}
+.list{margin:0;padding-left:1.2em}.list li{margin-bottom:8px}
+.note{font-size:14px;color:var(--sub)}
+.tag{display:inline-block;font-size:12.5px;border:1px solid var(--bronze);color:var(--bronze-ink);border-radius:99px;padding:1px 10px;margin-bottom:10px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="author"><div class="wrap two">
+  <div>
+    <h2>About the Author</h2>
+    <p><b>Tsuyoshi Yamashita</b> (山下剛史) is the director of HYOGEN LAB 408 (表現科学研究所), an independent studio in Kitakyushu, Japan, that designs learning materials and research projects about human expression.</p>
+    <p>His role in this textbook: concept, structure and editorial supervision. Text, figures and code were drafted with AI assistance (Anthropic’s Claude) and are being reviewed by the author.</p>
+  </div>
+  <div id="background">
+    <h2>Research and Professional Background</h2>
+    <ul class="list">
+      <li>About 30 years as a vocalist and performer; teaching voice since 2006.</li>
+      <li>Founder of the voice school Koejuku (声塾), with about 200 students to date, coaching mainly singing through spoken, verbal instruction.</li>
+      <li>Coached voice actress Kaori Maeda and singer Diana Garnet; voice direction on Kenta Matsukuma’s solo debut.</li>
+      <li>Practical production experience with RVC voice-conversion models.</li>
+      <li>Recording equipment: Neumann KU100 binaural head, Neumann U87 Ai.</li>
+      <li>Published a modern Japanese rendering of Zeami’s <i>Fūshikaden</i>; preprint on Jxiv (ORCID 0009-0009-9914-4824).</li>
+    </ul>
+    <p class="note">Background is in voice performance and coaching rather than audio engineering. This project is part of a structured study of acoustics and evaluation methodology.</p>
+  </div>
+</div></section>
+
+<style>
+.layers{display:grid;gap:6px;margin-top:6px}
+.layer{display:grid;grid-template-columns:2.2em 9.5em minmax(0,1fr);gap:10px;align-items:baseline;padding:10px 14px;border-radius:8px;background:var(--card);border:1px solid var(--rule)}
+.layer b{font-family:"IBM Plex Serif",serif;color:var(--bronze-ink);font-size:18px}.layer span{font-weight:600}
+.axes{list-style:none;margin:0;padding:0;counter-reset:a}
+.axes li{counter-increment:a;padding:10px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px}
+.axes li::before{content:counter(a);font-family:"IBM Plex Serif",serif;color:var(--bronze-ink);font-weight:600}
+.axes span{display:block;font-size:14px;color:var(--sub)}
+@media (max-width:520px){.layer{grid-template-columns:2em minmax(0,1fr)}.layer em{grid-column:2}}
+</style>
+<section class="band sec" id="framework"><div class="wrap two">
+  <div>
+    <h2>Speech Evaluation Framework</h2>
+    <span class="tag">Teaching model, not a standard</span>
+    <p>The book separates five layers so that a comment always says which layer it is about. A noise problem (layer 1) should not be written up as “the emotion does not come across” (layer 3).</p>
+    <div class="layers">
+      <div class="layer"><b>5</b><span>Evaluative</span><em>rating, labelling, QA</em></div>
+      <div class="layer"><b>4</b><span>Communicative</span><em>intent, naturalness, context</em></div>
+      <div class="layer"><b>3</b><span>Expressive</span><em>prosody, vocal emotion</em></div>
+      <div class="layer"><b>2</b><span>Perceptual</span><em>how it sounds to a listener</em></div>
+      <div class="layer"><b>1</b><span>Physical</span><em>measurable acoustic properties</em></div>
+    </div>
+  </div>
+  <div>
+    <h2>Seven proposed axes</h2>
+    <p>Each axis has a definition, exclusions, a 1–5 rubric and “cannot judge” conditions. Axes are chosen per task and <b>never summed</b> into one universal quality score.</p>
+    <ol class="axes">
+      <li><div>Acoustic fidelity<span>noise, distortion, dropouts</span></div></li>
+      <li><div>Intelligibility<span>can each word be understood</span></div></li>
+      <li><div>Prosodic appropriateness<span>pitch, timing and pauses fit content and context</span></div></li>
+      <li><div>Emotional fit<span>sounds like the requested emotion (expression, not inner state)</span></div></li>
+      <li><div>Intent conveyance<span>the purpose of the utterance comes across</span></div></li>
+      <li><div>Naturalness<span>plausible for this speaker in this situation</span></div></li>
+      <li><div>Instruction adherence<span>script and style instructions are followed</span></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;border-bottom:1.5px solid var(--ink);padding:8px}.tbl td{border-bottom:1px solid var(--rule);padding:8px;vertical-align:top}
+.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.report{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+.report dt{font-weight:700;color:var(--bronze-ink);font-size:13px;margin-top:10px}.report dt:first-child{margin-top:0}.report dd{margin:2px 0 0}
+</style>
+<section class="band sec" id="demo"><div class="wrap two">
+  <div>
+    <h2>Listening Demonstration</h2>
+    <p>A and B come from the same synthetic utterance (“sa-i-o”). B adds pink noise at 32 dB SNR, then hard clipping at 55% of peak, then one click near 0.62 s. Both are matched in RMS so that loudness does not decide the comparison.</p>
+    <p class="note">These are synthetic signals, generated in your browser. They are practice material, not human speech. Labs that need human speech (emotion, intent, read vs. spontaneous) are marked as not yet recorded in the textbook.</p>
+    <div class="btns"><button type="button" class="play" data-play="pair-a"><span class="ic" aria-hidden="true"></span>Play A</button><button type="button" class="play" data-play="pair-b"><span class="ic" aria-hidden="true"></span>Play B</button></div>
+  </div>
+  <div>
+    <div class="scroll"><table class="tbl" id="pf-m"><thead><tr><th>Sample</th><th>Peak dBFS</th><th>RMS dBFS</th><th>Crest dB</th><th>Flat runs</th></tr></thead><tbody><tr><td colspan="5" class="note">Computing in your browser…</td></tr></tbody></table></div>
+    <p class="note" style="margin-top:8px">Computed live. “Flat runs” counts places where the same sample value repeats 3+ times above 30% of peak, the trace of a clipped waveform top.</p>
+  </div>
+</div></section>
+
+<section class="band sec" id="annotation"><div class="wrap two">
+  <div>
+    <h2>Annotation Example</h2>
+    <p>Every comment is split into what was heard, how it affected the rating, and what to change. Splitting the three lets a reviewer agree with the observation while disputing the rating.</p>
+    <dl class="report">
+      <dt>Item · Axis</dt><dd>Sample B · Acoustic fidelity · Score 3 · Confidence: high</dd>
+      <dt>Observation</dt><dd>Broadband background noise throughout; a brief click near 0.62 s; a slightly harsh, distorted quality on louder vowels.</dd>
+      <dt>Assessment</dt><dd>These do not prevent understanding, but they lower acoustic fidelity relative to A.</dd>
+      <dt>Recommendation</dt><dd>Check gain staging to avoid clipping, and inspect the edit around 0.62 s.</dd>
+    </dl>
+    <p class="note" style="margin-top:8px">Written for a synthetic sample whose processing is known. In a real task the rater would not know the processing.</p>
+  </div>
+  <div id="guideline">
+    <h2>Evaluation Guideline</h2>
+    <p><i><a href="docs/guideline-v0.1.md">Japanese Speech Evaluation Guideline v0.1</a></i> (in Japanese, with bilingual comment templates) ships with the book as a separate document: axis definitions, a 1–5 rubric per axis, boundary cases, “cannot judge” rules, a pairwise comparison sheet, a calibration procedure, a QA checklist, a revision log, and bilingual comment templates.</p>
+    <p>Example rubric line, prosodic appropriateness, score 2: <i>misplaced boundaries or emphasis could cause the meaning to be misunderstood.</i> Noise and misreadings are excluded from this axis and scored on their own axes.</p>
+    <p>The Annotation Lab records axis, score or N/A, issue labels, timestamp, the three-part comment, confidence and an on-hold flag, and exports CSV or JSON.</p>
+  </div>
+</div></section>
+
+<style>.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px 16px}.steps li::before{content:counter(s);display:block;font:600 22px "IBM Plex Serif",serif;color:var(--bronze-ink)}</style>
+<section class="band sec" id="qa"><div class="wrap">
+  <h2>Quality Assurance Approach</h2>
+  <p>Agreement is checked against chance, disagreement is treated as information about the guideline, and nothing is reported that has not been measured.</p>
+  <ol class="steps">
+    <li><b>Calibrate.</b> Raters score the same anchor samples and discuss differences before live work.</li>
+    <li><b>Blind and randomise.</b> Conditions are hidden; order is randomised; ABX is used to check whether a difference is audible at all.</li>
+    <li><b>Measure agreement.</b> Raw agreement plus chance-corrected statistics: Cohen’s κ for two raters, Krippendorff’s α for more raters or missing data.</li>
+    <li><b>Analyse disagreement.</b> Collect split cases, find the ambiguous definition or missing boundary example, revise the guideline and log the change.</li>
+    <li><b>Record the listening chain.</b> Headphones, interface, playback level and session length are logged with every batch.</li>
+  </ol>
+</div></section>
+
+<section class="band sec" id="refs"><div class="wrap two">
+  <div>
+    <h2>Scientific References</h2>
+    <p class="note">Standards checked against the ITU website on 6 December 2026. Telecom quality standards are used for quality tests only, not for emotion or intent.</p>
+    <ul class="list">
+      <li>ITU-T P.800 (08/1996); P.808 (06/2021); P.835 (07/2026)</li>
+      <li>ITU-R BS.1116-3 (02/2015); BS.1770-5 (11/2023)</li>
+      <li>Fant (1960); Stevens (1998); Moore (2012)</li>
+      <li>Scherer (2003); Juslin &amp; Laukka (2003); Russell (1980)</li>
+      <li>Blaauw (1994); Laan (1997) — read vs. spontaneous speech</li>
+      <li>Cohen (1960); Hayes &amp; Krippendorff (2007); King (2014)</li>
+    </ul>
+    <p class="note">The full list with titles, volumes and pages is in the textbook and in <a href="docs/references.md">references.md</a>.</p>
+  </div>
+  <div id="limits">
+    <h2>Limitations and Future Validation</h2>
+    <ul class="list">
+      <li><b>No human recordings yet.</b> Emotion, intent and naturalness labs wait for recordings made to the included script (48 kHz / 24-bit WAV, signed consent).</li>
+      <li><b>Unvalidated framework.</b> The five layers and seven axes are proposals. Validation needs several raters, repeated sessions, intra- and inter-rater agreement and a set of anchor and boundary samples.</li>
+      <li><b>No performance claims.</b> No listening accuracy, reproducibility or agreement figures appear anywhere, because none have been measured. A “90% reliability” figure seen in a job posting is that employer’s guidance, not a criterion of this book.</li>
+      <li><b>Not affiliated.</b> Independent and self-published; not an official, certified or endorsed material of any company.</li>
+    </ul>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p class="note">VOICE EVALUATION — 音声評価科学入門 · Tsuyoshi Yamashita · HYOGEN LAB 408 · Produced with AI assistance under the author’s direction. <a href="en.html">Open the interactive textbook (English)</a> · <a href="index.html" lang="ja">日本語版を開く</a></p></div></footer>
+
+<script src="labs.js"></script>
+<script>
+{
+  const sg = document.getElementById('pf-sg');
+  const draw = () => { try { VE.drawFigs(document); } catch (e) {} };
+  sg.setAttribute('data-fig', 'sg-pair-b');
+  const ro = new ResizeObserver(() => draw()); ro.observe(sg);
+  const fmt = (v) => (Number.isFinite(v) ? v.toFixed(1) : '—');
+  setTimeout(() => {
+    try {
+      const rows = [['pair-a', 'A · clean'], ['pair-b', 'B · degraded']].map(([id, l]) => { const m = VE.metrics(VE.get(id)); return `<tr><td>${l}</td><td class="n">${fmt(m.peakDb)}</td><td class="n">${fmt(m.rmsDb)}</td><td class="n">${fmt(m.crest)}</td><td class="n">${m.flat}</td></tr>`; });
+      document.querySelector('#pf-m tbody').innerHTML = rows.join('');
+    } catch (e) { document.querySelector('#pf-m tbody').innerHTML = '<tr><td colspan="5">Could not compute in this browser.</td></tr>'; }
+  }, 50);
+}
+</script>
+</body>
+</html>
