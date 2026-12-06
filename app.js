@@ -234,7 +234,7 @@
         <dl><dt>${tr('著者','Author')}</dt><dd>${esc(m.author)}（${esc(m.authorEn)}）</dd>
           <dt>${tr('企画・発行','Publisher')}</dt><dd>${esc(m.publisher)}<br><span class="lab">${esc(m.publisherEn)}</span></dd>
           <dt>${tr('版','Edition')}</dt><dd>${esc(m.edition)}</dd>
-          <dt>${tr('制作','Production')}</dt><dd>${tr('著者の企画・監修のもと、AI（Claude）の支援を受けて制作','Planned and supervised by the author; produced with AI assistance (Claude)')}</dd>
+          <dt>${tr('制作','Production')}</dt><dd>${tr('著者による企画・構成・監修','Planned, structured and supervised by the author')}</dd>
           <dt>${tr('製本システム','Book engine')}</dt><dd>${tr('『人間語辞典』Web版の製本システムを改修','Adapted from the web edition of 人間語辞典 (The Human Dictionary)')}<br><span class="small">StPageFlip（MIT）・BudouX（Apache-2.0）</span></dd></dl>
         <div class="colo-end">${tr('本書は独立した自主制作の教育教材であり、特定の企業・団体の公式教材・認定教材ではありません。','An independent, self-published educational resource; not an official, certified or endorsed material of any company or organisation.')}<br>${esc(m.motto)}</div>
       </div><div class="folio">{{folio}}</div></div>`, sr: m.title });

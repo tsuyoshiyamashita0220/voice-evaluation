@@ -405,13 +405,13 @@ PROSE = {
  "about": {"title": "この本について", "en": "About this book", "html": """
 <p>本書は、声の違いを<b>聴き分け</b>、<b>測り</b>、その判断を<b>他の人が確かめられる言葉にする</b>ための入門書です。音響学・聴覚心理学・音声学の基礎から、AI音声の評価、アノテーション、評価の信頼性までを、聴いて確かめながら学べるように作りました。</p>
 <p>本書は、<b>独立した自主制作の技術教育教材</b>です。特定の企業・団体の公式教材、認定教材、採用試験の対策資料ではありません。企業のロゴ・機密音声・社内評価基準は一切含みません。</p>
-<p>制作方法：著者（山下剛史）が企画・監修し、本文・図・プログラムの作成に AI（Anthropic 社の Claude）の支援を受けています。本文は著者による確認を進めている途中です。</p>
+<p>著者（山下剛史）が企画・構成・監修を行っています。</p>
 <dl class="legend"><dt>模式図</dt><dd>考え方を示す図。実測ではない</dd><dt>合成信号から計算</dt><dd>この画面のプログラムが作った音を、その場で分析した図や値</dd><dt>架空の数値</dt><dd>計算方法を示すための例</dd></dl>"""},
  "english": {"title": "English Overview", "en": "For reviewers — 3-minute summary", "lang": "en", "html": """
 <p><b>VOICE EVALUATION</b> is an interactive Japanese-language textbook on how to listen to speech critically, describe what is heard in verifiable terms, and turn those judgments into reliable annotation data for speech technology.</p>
 <p>The preview edition covers acoustics, hearing, speech production, prosody, vocal emotion, speaker intention, read vs. spontaneous speech, speech adherence, digital audio, degradations and artifacts, listening-test methods (MOS, pairwise, ABX), annotation, guideline design, and inter-rater reliability.</p>
 <p>Ten listening labs run in the browser. Labs that need human speech are clearly marked as <i>not yet recorded</i>; synthetic signals are never presented as human voices. All metrics shown are computed live from synthetic stimuli. No listening accuracy or agreement figures are reported, because none have been measured yet.</p>
-<p>It is an independent, self-published educational project produced with AI assistance under the author’s direction. It is not affiliated with, or endorsed by, any company.</p>"""},
+<p>It is an independent, self-published educational project. It is not affiliated with, or endorsed by, any company.</p>"""},
  "howto": {"title": "この本の使い方", "en": "How to use this book", "html": """
 <p>見開きの<b>左ページ</b>で考え方を読み、<b>右ページ</b>で聴く・見る・比べる・書く練習をします。</p>
 <dl class="howto"><div class="row"><dt>▶ ボタン</dt><dd>その場で計算した合成信号を再生します。もう一度押すと止まります。</dd></div>

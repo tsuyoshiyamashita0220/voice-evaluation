@@ -2,7 +2,7 @@
 """VOICE EVALUATION — English edition data. Generates book.en.json.
    Same structure as content.py (Japanese edition): spreads of lesson (left) + practice (right).
    The secondary line under each title shows the Japanese title, so the edition stays bilingual."""
-import json, sys
+import json, sys, os
 
 META = {
   "title": "Voice Evaluation",
@@ -404,7 +404,7 @@ PROSE = {
  "about": {"title": "About this book", "en": "この本について", "html": """
 <p>This is an introduction to <b>hearing</b> differences in voices, <b>measuring</b> them and <b>putting the judgment into words others can check</b>. From the basics of acoustics, psychoacoustics and phonetics to AI speech evaluation, annotation and reliability, it is built to be learned by listening.</p>
 <p>It is an <b>independent, self-published educational resource</b>. It is not an official, certified or endorsed material of any company or organisation, nor preparation material for any hiring test. </p>
-<p>How it was made: planned and supervised by the author, Tsuyoshi Yamashita, with text, figures and code drafted with AI assistance (Anthropic’s Claude). The author’s review of the text is in progress.</p>
+<p>Planned, structured and supervised by the author, Tsuyoshi Yamashita.</p>
 <dl class="legend"><dt>Schematic</dt><dd>Shows an idea; not a measurement</dd><dt>Computed from a synthetic signal</dt><dd>Figures and values this page computes from sounds it generates</dd><dt>Fictional numbers</dt><dd>Examples that show how a calculation works</dd></dl>"""},
  "english": {"title": "Overview", "en": "概要", "lang": "en", "html": """
 <p><b>VOICE EVALUATION</b> is an interactive textbook on how to listen to speech critically, describe what is heard in verifiable terms, and turn those judgments into reliable annotation data for speech technology. This is the English edition; the original is Japanese.</p>
@@ -489,7 +489,7 @@ def build():
 
 if __name__ == "__main__":
     d = build()
-    assert [p["id"] for p in d["pages"]] == [p["id"] for p in json.load(open("/home/claude/ve/book.json", encoding="utf-8"))["pages"]], "page ids differ from JA edition"
+    assert [p["id"] for p in d["pages"]] == [p["id"] for p in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "book.json"), encoding="utf-8"))["pages"]], "page ids differ from JA edition"
     json.dump(d, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print("ok", len(d["pages"]), "pages")
     for g in d["refs"]:

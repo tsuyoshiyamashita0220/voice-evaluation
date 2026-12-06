@@ -6,7 +6,7 @@ Hear the difference. Measure it. Put it into words.
 
 An interactive, page-turning textbook on how to listen to speech critically, describe what is heard in verifiable terms, and turn those judgments into reliable annotation data for speech technology. It includes ten listening labs that run entirely in the browser.
 
-By **Tsuyoshi Yamashita** (山下剛史), HYOGEN LAB 408. Planned and supervised by the author; text, figures and code drafted with AI assistance (Anthropic’s Claude). An independent, self-published educational project, not affiliated with or endorsed by any company.
+By **Tsuyoshi Yamashita** (山下剛史), HYOGEN LAB 408. Planned, structured and supervised by the author. An independent, self-published educational project, not affiliated with or endorsed by any company.
 
 ## Open it
 
@@ -52,7 +52,6 @@ Page-turning engine adapted from the web edition of 人間語辞典 (The Human D
 著者：山下剛史（TSUYOSHI YAMASHITA）／発行：表現科学研究所 HYOGEN LAB 408
 
 独立した自主制作の技術教育教材です。特定の企業・団体の公式教材、認定教材、採用試験の対策資料ではありません。
-著者の企画・監修のもと、AI（Anthropic 社の Claude）の支援を受けて制作しました。
 
 ---
 
